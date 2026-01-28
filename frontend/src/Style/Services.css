@@ -137,10 +137,49 @@ body {
 .btn-light:hover {
   background: #f1f1f1;
 }
-/* Responsive */
-@media (max-width: 900px) {
+/* RESPONSIVE DESIGN - COMPREHENSIVE */
+
+/* Desktop Large (> 1024px) */
+@media (max-width: 1024px) and (min-width: 901px) {
+  .hero {
+    padding: 50px 20px;
+  }
+
   .hero h1 {
-    font-size: 36px;
+    font-size: 38px;
+  }
+
+  .container {
+    padding: 35px 20px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .process-section h2 {
+    font-size: 30px;
+  }
+
+  .cta h2 {
+    font-size: 30px;
+  }
+}
+
+/* Tablet (768px - 900px) */
+@media (max-width: 900px) and (min-width: 577px) {
+  .hero {
+    padding: 45px 18px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
   }
 
   .container {
@@ -148,55 +187,285 @@ body {
   }
 
   .services-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .service-card {
+    padding: 22px;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+  }
+
+  .feature-item {
+    font-size: 13px;
+  }
+
+  .icon {
+    font-size: 36px;
   }
 
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
   .process-section h2 {
     font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .process-card {
+    padding: 14px;
+  }
+
+  .step-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .cta {
+    padding: 45px 18px;
   }
 
   .cta h2 {
     font-size: 28px;
   }
+
+  .btn-light {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .btn-main {
+    padding: 9px;
+    font-size: 13px;
+  }
 }
 
-@media (max-width: 480px) {
+/* Mobile Large (480px - 576px) */
+@media (max-width: 576px) and (min-width: 481px) {
   .hero {
-    padding: 40px 15px;
+    padding: 40px 16px;
   }
 
   .hero h1 {
-    font-size: 28px;
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+
+  .container {
+    padding: 25px 12px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .service-card {
-    padding: 20px;
+    padding: 18px;
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+  }
+
+  .feature-item {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .process-section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .process-card {
+    padding: 12px;
+  }
+
+  .step-circle {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  .cta {
+    padding: 35px 16px;
+  }
+
+  .cta h2 {
+    font-size: 24px;
+  }
+
+  .btn-light {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .btn-main {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  .hero {
+    padding: 30px 14px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+
+  .container {
+    padding: 20px 12px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .service-card {
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .service-card h3 {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+
+  .feature-item {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .btn-main {
+    padding: 7px;
+    font-size: 11px;
+    margin-top: 12px;
   }
 
   .process-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .process-section {
-    padding: 40px 15px;
+    padding: 30px 14px;
   }
 
   .process-section h2 {
-    font-size: 24px;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .process-card {
+    padding: 10px;
+  }
+
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+    margin-bottom: 8px;
   }
 
   .cta {
-    padding: 40px 15px;
+    padding: 30px 14px;
   }
 
   .cta h2 {
+    font-size: 22px;
+  }
+
+  .btn-light {
+    padding: 9px 18px;
+    font-size: 12px;
+  }
+}
+
+/* Extra Small Devices (< 360px) */
+@media (max-width: 359px) {
+  .hero {
+    padding: 24px 12px;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    padding: 16px 10px;
+  }
+
+  .services-grid {
+    gap: 10px;
+  }
+
+  .service-card {
+    padding: 14px;
+  }
+
+  .service-card h3 {
+    font-size: 13px;
+  }
+
+  .feature-item {
+    font-size: 10px;
+  }
+
+  .icon {
     font-size: 24px;
   }
+
+  .process-section h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .step-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .cta {
+    padding: 24px 12px;
+  }
+
+  .cta h2 {
+    font-size: 20px;
+  }
+
+  .btn-light,
+  .btn-main {
+    font-size: 11px;
+  }
+}
 
   .btn-light {
     padding: 10px 20px;

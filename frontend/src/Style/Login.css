@@ -311,42 +311,372 @@ input[type="password"]::-webkit-outer-spin-button {
   margin: 0;
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
+/* RESPONSIVE DESIGN - COMPREHENSIVE */
+
+/* Desktop & Large Tablets (> 1024px) */
+@media (max-width: 1024px) and (min-width: 901px) {
   .container form {
-    width: 90%;
-    max-width: 450px;
+    width: 480px;
+    padding: 40px 35px;
+  }
+
+  .title p {
+    font-size: 24px;
+  }
+
+  .logo img {
+    width: 140px;
+  }
+
+  input {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+
+  .login-btn button {
+    padding: 11px 20px;
+    font-size: 15px;
+  }
+
+  .forget-password {
+    font-size: 13px;
   }
 }
 
-@media (max-width: 480px) {
+/* Tablet (768px - 900px) */
+@media (max-width: 900px) and (min-width: 577px) {
+  .container {
+    padding: 20px;
+  }
+
+  .container form {
+    width: 90%;
+    max-width: 450px;
+    padding: 35px 28px;
+    gap: 18px;
+  }
+
+  .title p {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .logo {
+    margin: 8px 0 16px;
+  }
+
+  .logo img {
+    width: 125px;
+    max-width: 70%;
+  }
+
+  .email input,
+  .password input {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+
+  .password-wrapper {
+    margin-bottom: 8px;
+  }
+
+  .eye-icon {
+    right: 12px;
+    font-size: 16px;
+  }
+
+  .forget-password {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .login-btn button {
+    font-size: 14px;
+    padding: 11px 18px;
+  }
+
+  .text {
+    margin-top: 12px;
+  }
+
+  .text p {
+    font-size: 12px;
+  }
+
+  .text span {
+    font-size: 12px;
+    padding-left: 4px;
+  }
+
+  .error-text {
+    font-size: 11px;
+    margin-top: -8px;
+  }
+}
+
+/* Mobile Large (480px - 576px) */
+@media (max-width: 576px) and (min-width: 481px) {
   .container {
     padding: 15px;
   }
 
   .container form {
     width: 100%;
-    padding: 25px 18px;
-    gap: 20px;
+    padding: 28px 20px;
+    gap: 16px;
   }
 
   .title p {
     font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .logo {
+    margin: 6px 0 14px;
   }
 
   .logo img {
-    width: 110px;
+    width: 115px;
+    max-width: 75%;
   }
 
-  .login-btn button {
+  .email input,
+  .password input {
+    font-size: 13px;
+    padding: 10px 11px;
+    border-radius: 6px;
+  }
+
+  .password-wrapper {
+    margin-bottom: 6px;
+  }
+
+  .eye-icon {
+    right: 11px;
     font-size: 15px;
-    padding: 10px;
   }
 
   .forget-password {
-    font-size: 13px;
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .login-btn button {
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 6px;
+  }
+
+  .text {
+    margin-top: 10px;
   }
 
   .text p {
+    font-size: 11px;
+  }
+
+  .text span {
+    font-size: 11px;
+    padding-left: 3px;
+  }
+
+  .error-text {
+    font-size: 10px;
+    margin-top: -6px;
+  }
+}
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container form {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 16px;
+    gap: 14px;
+    border-radius: 10px;
+  }
+
+  .title p {
+    font-size: 19px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .logo {
+    display: flex;
+    justify-content: center;
+    margin: 4px 0 12px;
+  }
+
+  .logo img {
+    width: 105px;
+    max-width: 80%;
+    height: auto;
+  }
+
+  .email,
+  .password {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .email label,
+  .password label {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .email input,
+  .password input {
+    font-size: 12px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+  }
+
+  .email input:focus,
+  .password input:focus {
+    border-color: #0d9488;
+    outline: none;
+  }
+
+  .password-wrapper {
+    position: relative;
+  }
+
+  .password-wrapper input {
+    width: 100%;
+    padding-right: 32px;
+  }
+
+  .eye-icon {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .forget-password {
+    font-size: 10px;
+    text-align: right;
+    margin: 4px 0 12px;
+    color: #0066ff;
+    cursor: pointer;
+  }
+
+  .login-btn {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .login-btn button {
+    width: 100%;
+    padding: 10px 12px;
     font-size: 13px;
-  }}
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    background: #0066ff;
+    color: white;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+
+  .login-btn button:hover {
+    background: #0054d6;
+  }
+
+  .login-btn button:active {
+    transform: scale(0.98);
+  }
+
+  .text {
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .text p {
+    font-size: 10px;
+    margin: 0 0 8px;
+    color: #7a7a7a;
+  }
+
+  .text span {
+    display: inline;
+    color: #0066ff;
+    cursor: pointer;
+    font-weight: 600;
+    padding-left: 2px;
+  }
+
+  .text span:hover {
+    text-decoration: underline;
+  }
+
+  .error-text {
+    font-size: 9px;
+    color: #dc2626;
+    margin-top: -5px;
+  }
+}
+
+/* Extra Small Devices (< 360px) */
+@media (max-width: 359px) {
+  .container form {
+    padding: 20px 14px;
+    gap: 12px;
+  }
+
+  .title p {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .logo img {
+    width: 95px;
+  }
+
+  .email input,
+  .password input {
+    font-size: 11px;
+    padding: 8px 9px;
+  }
+
+  .eye-icon {
+    font-size: 13px;
+    right: 8px;
+  }
+
+  .forget-password {
+    font-size: 9px;
+    margin: 2px 0 10px;
+  }
+
+  .login-btn button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .text p {
+    font-size: 9px;
+  }
+
+  .text span {
+    font-size: 9px;
+  }
+
+  .error-text {
+    font-size: 8px;
+  }
+}}

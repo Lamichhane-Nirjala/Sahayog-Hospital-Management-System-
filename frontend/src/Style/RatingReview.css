@@ -100,10 +100,66 @@
   color: #134e4a;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
+/* RESPONSIVE DESIGN - COMPREHENSIVE */
+
+/* Tablet & Large Mobile (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
   .review-web-container {
-    padding: 20px;
+    padding: 28px 18px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .search-input {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .review-table {
+    font-size: 13px;
+  }
+
+  .review-table th,
+  .review-table td {
+    padding: 12px;
+  }
+
+  .star-rating {
+    gap: 4px;
+  }
+
+  .star {
+    font-size: 16px;
+  }
+
+  .status {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Tablet (576px - 767px) */
+@media (max-width: 767px) and (min-width: 577px) {
+  .review-web-container {
+    padding: 24px 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .search-input {
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .review-table {
+    font-size: 12px;
   }
 
   .review-table thead {
@@ -112,14 +168,209 @@
 
   .review-table tr {
     display: block;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     border: 1px solid #99f6e4;
-    border-radius: 12px;
+    border-radius: 10px;
+    background: #ffffff;
   }
 
   .review-table td {
     display: flex;
     justify-content: space-between;
     padding: 12px;
+    border-bottom: none;
+    font-size: 12px;
+  }
+
+  .review-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #0f766e;
+    flex: 0 0 40%;
+    font-size: 11px;
+  }
+
+  .star-rating {
+    gap: 3px;
+  }
+
+  .star {
+    font-size: 14px;
+  }
+
+  .status {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+}
+
+/* Mobile Large (480px - 575px) */
+@media (max-width: 575px) and (min-width: 481px) {
+  .review-web-container {
+    padding: 20px 14px;
+  }
+
+  .page-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .search-input {
+    padding: 9px 11px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .review-table {
+    font-size: 11px;
+  }
+
+  .review-table thead {
+    display: none;
+  }
+
+  .review-table tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #99f6e4;
+    border-radius: 9px;
+  }
+
+  .review-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+
+  .review-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #0f766e;
+    flex: 0 0 38%;
+    font-size: 10px;
+  }
+
+  .star-rating {
+    gap: 2px;
+  }
+
+  .star {
+    font-size: 12px;
+  }
+
+  .status {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+}
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  .review-web-container {
+    padding: 16px 12px;
+    min-height: auto;
+  }
+
+  .page-title {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .search-input {
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .review-table {
+    font-size: 10px;
+  }
+
+  .review-table thead {
+    display: none;
+  }
+
+  .review-table tr {
+    display: block;
+    margin-bottom: 11px;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .review-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 11px;
+    font-size: 10px;
+  }
+
+  .review-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #0f766e;
+    flex: 0 0 35%;
+    font-size: 9px;
+  }
+
+  .star-rating {
+    gap: 2px;
+  }
+
+  .star {
+    font-size: 11px;
+  }
+
+  .status {
+    padding: 3px 7px;
+    font-size: 8px;
+  }
+}
+
+/* Extra Small (< 360px) */
+@media (max-width: 359px) {
+  .review-web-container {
+    padding: 12px 10px;
+  }
+
+  .page-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .search-input {
+    padding: 7px 9px;
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .review-table {
+    font-size: 9px;
+  }
+
+  .review-table tr {
+    margin-bottom: 10px;
+    border-radius: 6px;
+  }
+
+  .review-table td {
+    padding: 8px 10px;
+  }
+
+  .review-table td::before {
+    font-size: 8px;
+  }
+
+  .star {
+    font-size: 10px;
+  }
+
+  .status {
+    padding: 2px 6px;
+    font-size: 7px;
   }
 }

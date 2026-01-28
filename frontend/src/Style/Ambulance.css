@@ -159,26 +159,300 @@
   cursor: not-allowed;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* RESPONSIVE DESIGN - COMPREHENSIVE */
+
+/* Tablet & Large Mobile (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
   .ambulance-modal-overlay {
-    padding: 12px;
+    padding: 14px;
   }
 
   .ambulance-modal {
-    max-width: 100%;
+    max-width: 90%;
+  }
+
+  .ambulance-header {
+    padding: 20px;
+  }
+
+  .ambulance-header h2 {
+    font-size: 20px;
+  }
+
+  .ambulance-form {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 11px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet (576px - 767px) */
+@media (max-width: 767px) and (min-width: 577px) {
+  .ambulance-modal-overlay {
+    padding: 13px;
+  }
+
+  .ambulance-modal {
+    max-width: 95%;
+    border-radius: 12px;
+  }
+
+  .ambulance-header {
+    padding: 18px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .ambulance-header h2 {
+    font-size: 19px;
+  }
+
+  .ambulance-close {
+    width: 34px;
+    height: 34px;
+    font-size: 26px;
+  }
+
+  .ambulance-form {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #ff4757;
+  }
+
+  .form-group textarea {
+    min-height: 90px;
+  }
+
+  .form-actions {
+    gap: 10px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile Large (480px - 575px) */
+@media (max-width: 575px) and (min-width: 481px) {
+  .ambulance-modal-overlay {
+    padding: 12px;
+    z-index: 1000;
+  }
+
+  .ambulance-modal {
+    max-width: 97%;
+    border-radius: 11px;
   }
 
   .ambulance-header {
     padding: 16px;
+    background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+    border-radius: 11px 11px 0 0;
   }
 
   .ambulance-header h2 {
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .ambulance-close {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
   }
 
   .ambulance-form {
     padding: 16px;
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .form-group {
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 9px;
+    border: 2px solid #e2e8f0;
+    font-size: 12px;
+  }
+
+  .form-group textarea {
+    min-height: 80px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    flex: 1;
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  .ambulance-modal-overlay {
+    padding: 11px;
+    z-index: 1000;
+  }
+
+  .ambulance-modal {
+    max-width: 98%;
+    border-radius: 10px;
+    max-height: 85vh;
+  }
+
+  .ambulance-header {
+    padding: 14px;
+    border-radius: 10px 10px 0 0;
+    gap: 12px;
+  }
+
+  .ambulance-header h2 {
+    font-size: 16px;
+  }
+
+  .ambulance-close {
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
+  }
+
+  .ambulance-form {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .form-group {
+    gap: 5px;
+  }
+
+  .form-group label {
+    font-size: 11px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 8px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    font-size: 11px;
+  }
+
+  .form-group textarea {
+    min-height: 70px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 8px;
+    font-size: 11px;
+    min-height: 44px;
+  }
+}
+
+/* Extra Small (< 360px) */
+@media (max-width: 359px) {
+  .ambulance-modal-overlay {
+    padding: 10px;
+  }
+
+  .ambulance-modal {
+    max-width: 99%;
+    border-radius: 10px;
+  }
+
+  .ambulance-header {
+    padding: 12px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .ambulance-header h2 {
+    font-size: 15px;
+  }
+
+  .ambulance-close {
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+  }
+
+  .ambulance-form {
+    padding: 12px;
+    gap: 11px;
+  }
+
+  .form-group label {
+    font-size: 10px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .form-group textarea {
+    min-height: 65px;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 7px;
+    font-size: 10px;
   }
 }

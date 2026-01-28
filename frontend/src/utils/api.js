@@ -447,8 +447,9 @@ export const adminAPI = {
 
   createReport: async (payload) => {
     try {
-      const isFormData = typeof FormData !== 'undefined' && payload instanceof FormData
-      const res = await api.post('/admin/reports', payload, isFormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined)
+      // Don't set Content-Type header for FormData - axios will handle it automatically with the boundary
+      // This ensures the Authorization header from the interceptor is preserved
+      const res = await api.post('/admin/reports', payload)
       return res.data
     } catch (err) {
       throw new ApiError(
@@ -461,8 +462,9 @@ export const adminAPI = {
 
   updateReport: async (reportId, updates) => {
     try {
-      const isFormData = typeof FormData !== 'undefined' && updates instanceof FormData
-      const res = await api.put(`/admin/reports/${reportId}`, updates, isFormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined)
+      // Don't set Content-Type header for FormData - axios will handle it automatically with the boundary
+      // This ensures the Authorization header from the interceptor is preserved
+      const res = await api.put(`/admin/reports/${reportId}`, updates)
       return res.data
     } catch (err) {
       throw new ApiError(

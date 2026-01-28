@@ -1,0 +1,161 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky Background -->
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+  
+  <!-- Clouds -->
+  <ellipse cx="150" cy="80" rx="60" ry="35" fill="white" opacity="0.8"/>
+  <ellipse cx="200" cy="85" rx="80" ry="40" fill="white" opacity="0.7"/>
+  <ellipse cx="600" cy="100" rx="70" ry="38" fill="white" opacity="0.75"/>
+  <ellipse cx="650" cy="105" rx="90" ry="42" fill="white" opacity="0.65"/>
+  
+  <!-- Hospital Building - Main Structure -->
+  <rect x="150" y="250" width="500" height="280" fill="#F5F5F5" stroke="#333" stroke-width="3"/>
+  
+  <!-- Building Roof -->
+  <polygon points="150,250 400,100 650,250" fill="#D32F2F" stroke="#333" stroke-width="3"/>
+  
+  <!-- Roof Peak Accent -->
+  <rect x="390" y="95" width="20" height="30" fill="#FFD700"/>
+  
+  <!-- Main Building Left Section -->
+  <rect x="150" y="250" width="250" height="280" fill="#F5F5F5"/>
+  
+  <!-- Main Building Right Section -->
+  <rect x="400" y="250" width="250" height="280" fill="#E8E8E8"/>
+  
+  <!-- Central Wing (Darker) -->
+  <rect x="340" y="200" width="120" height="330" fill="#D0D0D0" stroke="#333" stroke-width="2"/>
+  
+  <!-- Windows - Left Wing (3x4 grid) -->
+  <g fill="#87CEEB" stroke="#333" stroke-width="1">
+    <!-- Row 1 -->
+    <rect x="180" y="280" width="40" height="35"/>
+    <rect x="240" y="280" width="40" height="35"/>
+    <rect x="300" y="280" width="40" height="35"/>
+    
+    <!-- Row 2 -->
+    <rect x="180" y="335" width="40" height="35"/>
+    <rect x="240" y="335" width="40" height="35"/>
+    <rect x="300" y="335" width="40" height="35"/>
+    
+    <!-- Row 3 -->
+    <rect x="180" y="390" width="40" height="35"/>
+    <rect x="240" y="390" width="40" height="35"/>
+    <rect x="300" y="390" width="40" height="35"/>
+    
+    <!-- Row 4 -->
+    <rect x="180" y="445" width="40" height="35"/>
+    <rect x="240" y="445" width="40" height="35"/>
+    <rect x="300" y="445" width="40" height="35"/>
+  </g>
+  
+  <!-- Windows - Right Wing (3x4 grid) -->
+  <g fill="#87CEEB" stroke="#333" stroke-width="1">
+    <!-- Row 1 -->
+    <rect x="430" y="280" width="40" height="35"/>
+    <rect x="490" y="280" width="40" height="35"/>
+    <rect x="550" y="280" width="40" height="35"/>
+    
+    <!-- Row 2 -->
+    <rect x="430" y="335" width="40" height="35"/>
+    <rect x="490" y="335" width="40" height="35"/>
+    <rect x="550" y="335" width="40" height="35"/>
+    
+    <!-- Row 3 -->
+    <rect x="430" y="390" width="40" height="35"/>
+    <rect x="490" y="390" width="40" height="35"/>
+    <rect x="550" y="390" width="40" height="35"/>
+    
+    <!-- Row 4 -->
+    <rect x="430" y="445" width="40" height="35"/>
+    <rect x="490" y="445" width="40" height="35"/>
+    <rect x="550" y="445" width="40" height="35"/>
+  </g>
+  
+  <!-- Central Wing Windows (2x4) -->
+  <g fill="#FFD700" stroke="#333" stroke-width="1">
+    <rect x="360" y="230" width="30" height="30"/>
+    <rect x="410" y="230" width="30" height="30"/>
+    
+    <rect x="360" y="280" width="30" height="30"/>
+    <rect x="410" y="280" width="30" height="30"/>
+    
+    <rect x="360" y="330" width="30" height="30"/>
+    <rect x="410" y="330" width="30" height="30"/>
+    
+    <rect x="360" y="380" width="30" height="30"/>
+    <rect x="410" y="380" width="30" height="30"/>
+  </g>
+  
+  <!-- Entrance/Door -->
+  <rect x="370" y="490" width="60" height="80" fill="#8B4513" stroke="#333" stroke-width="2"/>
+  <circle cx="420" cy="535" r="4" fill="#FFD700"/>
+  
+  <!-- Cross Symbol (Medical) on Roof -->
+  <g fill="#FFD700" stroke="#D32F2F" stroke-width="2">
+    <rect x="385" y="140" width="30" height="8"/>
+    <rect x="397" y="128" width="8" height="30"/>
+  </g>
+  
+  <!-- Flag -->
+  <rect x="395" y="85" width="3" height="15" fill="#333"/>
+  <polygon points="398,85 398,95 408,90" fill="#0d9488"/>
+  
+  <!-- Ground/Grass -->
+  <ellipse cx="400" cy="600" rx="400" ry="40" fill="#4CAF50"/>
+  <rect x="0" y="570" width="800" height="30" fill="#45A049"/>
+  
+  <!-- Side accent buildings (perspective) -->
+  <!-- Left building -->
+  <rect x="50" y="350" width="80" height="180" fill="#E0E0E0" stroke="#333" stroke-width="2"/>
+  <g fill="#87CEEB" stroke="#333" stroke-width="1">
+    <rect x="65" y="370" width="25" height="25"/>
+    <rect x="100" y="370" width="25" height="25"/>
+    <rect x="65" y="410" width="25" height="25"/>
+    <rect x="100" y="410" width="25" height="25"/>
+    <rect x="65" y="450" width="25" height="25"/>
+    <rect x="100" y="450" width="25" height="25"/>
+  </g>
+  
+  <!-- Right building -->
+  <rect x="670" y="350" width="80" height="180" fill="#E0E0E0" stroke="#333" stroke-width="2"/>
+  <g fill="#87CEEB" stroke="#333" stroke-width="1">
+    <rect x="685" y="370" width="25" height="25"/>
+    <rect x="720" y="370" width="25" height="25"/>
+    <rect x="685" y="410" width="25" height="25"/>
+    <rect x="720" y="410" width="25" height="25"/>
+    <rect x="685" y="450" width="25" height="25"/>
+    <rect x="720" y="450" width="25" height="25"/>
+  </g>
+  
+  <!-- Ambulance -->
+  <g>
+    <!-- Body -->
+    <rect x="50" y="520" width="100" height="35" fill="#FF6B35" stroke="#333" stroke-width="2" rx="5"/>
+    <!-- Cabin -->
+    <rect x="70" y="505" width="60" height="20" fill="#FF6B35" stroke="#333" stroke-width="2"/>
+    <!-- Windows -->
+    <rect x="75" y="510" width="15" height="10" fill="#87CEEB"/>
+    <rect x="100" y="510" width="20" height="10" fill="#87CEEB"/>
+    <!-- Wheels -->
+    <circle cx="65" cy="560" r="8" fill="#333"/>
+    <circle cx="135" cy="560" r="8" fill="#333"/>
+    <!-- Cross -->
+    <rect x="105" y="525" width="15" height="4" fill="white"/>
+    <rect x="110" y="520" width="4" height="15" fill="white"/>
+  </g>
+  
+  <!-- Medical Sign on building -->
+  <circle cx="730" cy="320" r="20" fill="#D32F2F" stroke="white" stroke-width="2"/>
+  <g fill="white">
+    <rect x="725" y="315" width="10" height="2"/>
+    <rect x="726.5" y="313.5" width="2" height="10"/>
+  </g>
+</svg>

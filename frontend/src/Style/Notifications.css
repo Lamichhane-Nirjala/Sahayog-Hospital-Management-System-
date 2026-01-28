@@ -149,22 +149,32 @@
   color: #1976D2;
 }
 
-@media (max-width: 768px) {
+
+/* RESPONSIVE DESIGN - COMPREHENSIVE */
+
+/* Tablet & Large Mobile (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
   .notifications-container {
-    padding: 16px;
+    max-width: 95%;
+    padding: 18px;
   }
 
   .page-title {
-    font-size: 24px;
+    font-size: 26px;
+  }
+
+  .notifications-list {
+    gap: 11px;
   }
 
   .notification-card {
-    gap: 12px;
-    padding: 12px;
+    gap: 14px;
+    padding: 15px;
   }
 
   .notification-icon {
-    font-size: 20px;
+    font-size: 22px;
+    min-width: 28px;
   }
 
   .notification-content h4 {
@@ -173,5 +183,264 @@
 
   .notification-content p {
     font-size: 13px;
+  }
+
+  .btn-secondary,
+  .btn-danger {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet (576px - 767px) */
+@media (max-width: 767px) and (min-width: 577px) {
+  .notifications-container {
+    max-width: 100%;
+    padding: 16px;
+    min-height: auto;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .unread-badge {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .notifications-list {
+    gap: 11px;
+  }
+
+  .notification-card {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .notification-card.unread {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .notification-icon {
+    font-size: 20px;
+    min-width: 26px;
+  }
+
+  .notification-content h4 {
+    font-size: 14px;
+    margin: 0 0 4px 0;
+  }
+
+  .notification-content p {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .btn-icon {
+    font-size: 16px;
+    min-width: 28px;
+  }
+
+  .btn-secondary,
+  .btn-danger {
+    padding: 7px 14px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+
+  .ghost-link {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile Large (480px - 575px) */
+@media (max-width: 575px) and (min-width: 481px) {
+  .notifications-container {
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .page-title {
+    font-size: 22px;
+    gap: 8px;
+  }
+
+  .unread-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .notifications-list {
+    gap: 10px;
+  }
+
+  .notification-card {
+    gap: 11px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .notification-icon {
+    font-size: 18px;
+    min-width: 24px;
+  }
+
+  .notification-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 3px 0;
+  }
+
+  .notification-content p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .btn-icon {
+    font-size: 16px;
+    min-width: 28px;
+    padding: 4px;
+  }
+
+  .btn-secondary,
+  .btn-danger {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .ghost-link {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  .notifications-container {
+    padding: 12px;
+    min-height: auto;
+  }
+
+  .page-title {
+    font-size: 20px;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .unread-badge {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .notifications-list {
+    gap: 9px;
+  }
+
+  .notification-card {
+    gap: 10px;
+    padding: 11px;
+    border-left: 3px solid #ddd;
+  }
+
+  .notification-card.unread {
+    border-left-color: #2196F3;
+  }
+
+  .notification-icon {
+    font-size: 16px;
+    min-width: 22px;
+  }
+
+  .notification-content h4 {
+    font-size: 12px;
+    margin: 0 0 2px 0;
+  }
+
+  .notification-content p {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .btn-icon {
+    font-size: 14px;
+    min-width: 26px;
+    padding: 3px;
+  }
+
+  .btn-secondary,
+  .btn-danger {
+    padding: 6px 11px;
+    font-size: 10px;
+  }
+
+  .ghost-link {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Extra Small (< 360px) */
+@media (max-width: 359px) {
+  .notifications-container {
+    padding: 10px;
+  }
+
+  .page-title {
+    font-size: 18px;
+    gap: 6px;
+  }
+
+  .unread-badge {
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+  }
+
+  .notifications-list {
+    gap: 8px;
+  }
+
+  .notification-card {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .notification-icon {
+    font-size: 14px;
+    min-width: 20px;
+  }
+
+  .notification-content h4 {
+    font-size: 11px;
+    margin: 0 0 2px 0;
+  }
+
+  .notification-content p {
+    font-size: 10px;
+    margin: 0;
+  }
+
+  .btn-icon {
+    font-size: 12px;
+    min-width: 24px;
+  }
+
+  .btn-secondary,
+  .btn-danger {
+    padding: 5px 10px;
+    font-size: 9px;
+  }
+
+  .ghost-link {
+    padding: 5px 8px;
+    font-size: 10px;
   }
 }

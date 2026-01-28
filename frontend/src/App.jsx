@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { useEffect } from 'react'
 import { setAuthToken } from './utils/api'
+import './Style/GlobalResponsive.css'
 
 function App() {
   useEffect(() => {

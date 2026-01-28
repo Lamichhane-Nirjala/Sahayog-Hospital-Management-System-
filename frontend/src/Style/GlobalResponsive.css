@@ -1,0 +1,486 @@
+/* ================================================================
+   GLOBAL RESPONSIVE DESIGN UTILITIES
+   ================================================================
+   This file ensures complete responsiveness across the entire app
+   for all device sizes. Import this in your main CSS or App component.
+================================================================ */
+
+/* ================================================================
+   GLOBAL RESPONSIVE UTILITIES
+================================================================ */
+
+/* TEXT RESPONSIVE UTILITIES */
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  h1 { font-size: 32px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 24px; }
+  h4 { font-size: 20px; }
+  p { font-size: 15px; }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 18px; }
+  h4 { font-size: 16px; }
+  p { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 16px; }
+  h4 { font-size: 14px; }
+  p { font-size: 13px; }
+}
+
+/* CONTAINER RESPONSIVE */
+@media (max-width: 1024px) {
+  .container,
+  .max-width-container {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container,
+  .max-width-container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .max-width-container {
+    padding: 0 12px;
+  }
+}
+
+/* PADDING & MARGIN RESPONSIVE */
+@media (max-width: 768px) {
+  .p-responsive { padding: 15px; }
+  .p-responsive-top { padding-top: 15px; }
+  .p-responsive-bottom { padding-bottom: 15px; }
+  .p-responsive-left { padding-left: 15px; }
+  .p-responsive-right { padding-right: 15px; }
+  
+  .m-responsive { margin: 15px; }
+  .m-responsive-top { margin-top: 15px; }
+  .m-responsive-bottom { margin-bottom: 15px; }
+}
+
+@media (max-width: 480px) {
+  .p-responsive { padding: 10px; }
+  .p-responsive-top { padding-top: 10px; }
+  .p-responsive-bottom { padding-bottom: 10px; }
+  .p-responsive-left { padding-left: 10px; }
+  .p-responsive-right { padding-right: 10px; }
+  
+  .m-responsive { margin: 10px; }
+  .m-responsive-top { margin-top: 10px; }
+  .m-responsive-bottom { margin-bottom: 10px; }
+}
+
+/* GRID & FLEX RESPONSIVE */
+@media (max-width: 1024px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  
+  .flex-responsive {
+    flex-direction: column;
+  }
+
+  .flex-responsive > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .flex-responsive {
+    flex-direction: column;
+  }
+
+  .flex-responsive > * {
+    width: 100%;
+  }
+}
+
+/* BUTTON RESPONSIVE */
+@media (max-width: 768px) {
+  button,
+  .btn,
+  .primary-btn,
+  .secondary-btn,
+  .ghost-link,
+  input[type="submit"],
+  input[type="button"] {
+    padding: 10px 16px;
+    font-size: 13px !important;
+    border-radius: 6px;
+  }
+
+  button:hover,
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 480px) {
+  button,
+  .btn,
+  .primary-btn,
+  .secondary-btn,
+  .ghost-link,
+  input[type="submit"],
+  input[type="button"] {
+    padding: 9px 12px;
+    font-size: 12px !important;
+    border-radius: 5px;
+    width: 100%;
+  }
+
+  button:active,
+  .btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* INPUT RESPONSIVE */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    padding: 10px 11px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  input,
+  textarea,
+  select {
+    padding: 9px 10px;
+    font-size: 13px;
+    border-radius: 5px;
+    width: 100%;
+  }
+}
+
+/* CARD RESPONSIVE */
+@media (max-width: 768px) {
+  .card,
+  .card-body {
+    padding: 16px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card,
+  .card-body {
+    padding: 12px;
+    border-radius: 6px;
+  }
+}
+
+/* MODAL RESPONSIVE */
+@media (max-width: 768px) {
+  .modal,
+  .modal-dialog {
+    width: 90vw;
+    max-width: 90vw;
+  }
+
+  .modal-content {
+    border-radius: 12px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal,
+  .modal-dialog {
+    width: 95vw;
+    max-width: 95vw;
+  }
+
+  .modal-content {
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .modal-header {
+    margin-bottom: 16px;
+  }
+
+  .modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .modal-footer button {
+    width: 100%;
+  }
+}
+
+/* TABLE RESPONSIVE */
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  table {
+    font-size: 11px;
+    display: block;
+    overflow-x: auto;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+}
+
+/* OVERFLOW & WRAPPING */
+@media (max-width: 768px) {
+  .text-truncate-responsive {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .text-wrap {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-truncate-responsive {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* SPACING RESPONSIVE */
+@media (max-width: 768px) {
+  .gap-responsive {
+    gap: 12px !important;
+  }
+
+  .gap-responsive-sm {
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .gap-responsive {
+    gap: 10px !important;
+  }
+
+  .gap-responsive-sm {
+    gap: 6px !important;
+  }
+}
+
+/* DISPLAY RESPONSIVE UTILITIES */
+@media (max-width: 1024px) {
+  .hide-tablet { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+@media (min-width: 769px) {
+  .show-only-mobile { display: none !important; }
+}
+
+/* FONT SIZE RESPONSIVE */
+@media (max-width: 768px) {
+  .font-responsive-lg { font-size: 18px; }
+  .font-responsive-md { font-size: 14px; }
+  .font-responsive-sm { font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .font-responsive-lg { font-size: 16px; }
+  .font-responsive-md { font-size: 12px; }
+  .font-responsive-sm { font-size: 10px; }
+}
+
+/* NAVIGATION RESPONSIVE */
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 15px;
+  }
+
+  nav ul {
+    gap: 10px;
+  }
+
+  nav a {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    padding: 10px 12px;
+  }
+
+  nav ul {
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* IMAGE RESPONSIVE */
+@media (max-width: 768px) {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .img-responsive {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+/* SECTION PADDING RESPONSIVE */
+@media (max-width: 1024px) {
+  section {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 30px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 20px 12px;
+  }
+}
+
+/* HEADER/FOOTER RESPONSIVE */
+@media (max-width: 768px) {
+  header {
+    padding: 12px 15px;
+  }
+
+  footer {
+    padding: 24px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 10px 12px;
+  }
+
+  footer {
+    padding: 16px 12px;
+  }
+}
+
+/* ENSURE TOUCH TARGETS ARE AT LEAST 44x44px ON MOBILE */
+@media (max-width: 480px) {
+  button,
+  a.btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ENSURE PROPER VIEWPORT */
+@supports (viewport-fit: cover) {
+  body {
+    padding: env(safe-area-inset-bottom);
+  }
+}
+
+/* PROPER SCROLLING ON MOBILE */
+@media (max-width: 480px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
