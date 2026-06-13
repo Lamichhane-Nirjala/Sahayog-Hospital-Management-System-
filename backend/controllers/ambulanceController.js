@@ -228,13 +228,17 @@ export const updateAmbulanceBookingStatus = async (req, res, next) => {
       cancelled: 'Ambulance Request Cancelled'
     }
 
-    await Notification.create({
-      userId: booking.userId,
-      type: 'ambulance_accepted',
-      title: notificationMap[status] || 'Ambulance Status Updated',
-      message: `Your ambulance request status has been updated to ${status}`,
-      relatedData: { bookingId: booking.id }
-    })
+    try {
+      await Notification.create({
+        userId: booking.userId,
+        type: 'ambulance_accepted',
+        title: notificationMap[status] || 'Ambulance Status Updated',
+        message: `Your ambulance request status has been updated to ${status}`,
+        relatedData: { bookingId: booking.id }
+      })
+    } catch (notifError) {
+      console.error('[WARNING] Ambulance status notification failed:', notifError.message)
+    }
 
     res.json({
       success: true,

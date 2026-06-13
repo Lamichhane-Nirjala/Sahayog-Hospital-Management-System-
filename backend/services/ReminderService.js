@@ -39,17 +39,24 @@ class ReminderService {
 
       console.log(`📬 Processing ${reminders.length} pending reminders...`)
 
+      let successCount = 0
+      let failCount = 0
       for (const reminder of reminders) {
         try {
           await this.sendReminder(reminder)
           await reminderModel.markReminderAsSent(reminder.id)
+          successCount++
           console.log(`✅ Reminder sent for appointment ${reminder.appointment_id} to ${reminder.email}`)
         } catch (error) {
+          failCount++
           console.error(`❌ Failed to send reminder ${reminder.id}:`, error.message)
         }
       }
+      if (failCount > 0) {
+        console.warn(`⚠️ Reminder batch: ${successCount} sent, ${failCount} failed out of ${reminders.length}`)
+      }
     } catch (error) {
-      console.error('❌ Error in sendPendingReminders:', error)
+      console.error('❌ Error fetching pending reminders:', error.message, error.stack)
     }
   }
 

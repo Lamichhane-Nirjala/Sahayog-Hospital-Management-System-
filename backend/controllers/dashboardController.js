@@ -22,6 +22,8 @@ export const getDashboardData = async (req, res) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    const warnings = [];
+
     const appointments = await Appointment.findAll({
       where: { userId },
       limit: 5,
@@ -29,6 +31,7 @@ export const getDashboardData = async (req, res) => {
       attributes: ['id', 'fullName', 'doctor', 'preferredDate', 'preferredTime', 'department', 'status'],
     }).catch(err => {
       console.error('[ERROR] Fetching appointments:', err.message);
+      warnings.push('Failed to load recent appointments');
       return [];
     });
 
@@ -39,21 +42,25 @@ export const getDashboardData = async (req, res) => {
       attributes: ['id', 'type', 'amount', 'status', 'createdAt'],
     }).catch(err => {
       console.error('[ERROR] Fetching transactions:', err.message);
+      warnings.push('Failed to load recent transactions');
       return [];
     });
 
     const appointmentCount = await Appointment.count({ where: { userId } }).catch(err => {
       console.error('[ERROR] Counting appointments:', err.message);
+      warnings.push('Failed to load appointment count');
       return 0;
     });
 
     const cabinCount = await CabinBooking.count({ where: { userId } }).catch(err => {
       console.error('[ERROR] Counting cabins:', err.message);
+      warnings.push('Failed to load cabin booking count');
       return 0;
     });
 
     const ambulanceCount = await AmbulanceRequest.count({ where: { userId } }).catch(err => {
       console.error('[ERROR] Counting ambulances:', err.message);
+      warnings.push('Failed to load ambulance request count');
       return 0;
     });
 
@@ -70,6 +77,7 @@ export const getDashboardData = async (req, res) => {
       },
       recentAppointments: appointments,
       recentTransactions: transactions,
+      ...(warnings.length > 0 && { warnings }),
     });
   } catch (error) {
     console.error('[ERROR] getDashboardData:', error.message);
@@ -298,13 +306,17 @@ export const cancelAppointment = async (req, res) => {
 
     await appointment.update({ status: 'cancelled' });
 
-    // Create notification
-    await Notification.create({
-      userId,
-      title: 'Appointment Cancelled',
-      message: `Your appointment with ${appointment.doctor} on ${appointment.preferredDate} has been cancelled.`,
-      type: 'appointment',
-    });
+    // Create notification - don't fail cancellation if notification fails
+    try {
+      await Notification.create({
+        userId,
+        title: 'Appointment Cancelled',
+        message: `Your appointment with ${appointment.doctor} on ${appointment.preferredDate} has been cancelled.`,
+        type: 'appointment',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Cancel notification failed:', notifError.message);
+    }
 
     console.log('[OK] Appointment cancelled:', appointmentId);
 
@@ -359,13 +371,17 @@ export const bookAppointment = async (req, res) => {
       status: 'pending',
     });
 
-    // Create notification
-    await Notification.create({
-      userId,
-      title: 'Appointment Booked',
-      message: `Your appointment with ${doctor || 'doctor'} has been booked for ${preferredDate}`,
-      type: 'appointment',
-    });
+    // Create notification - don't fail booking if notification fails
+    try {
+      await Notification.create({
+        userId,
+        title: 'Appointment Booked',
+        message: `Your appointment with ${doctor || 'doctor'} has been booked for ${preferredDate}`,
+        type: 'appointment',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Booking notification failed:', notifError.message);
+    }
 
     console.log('[OK] Appointment created:', appointment.id);
 
@@ -609,13 +625,17 @@ export const bookCabin = async (req, res) => {
       status: 'pending',
     });
 
-    // Create notification
-    await Notification.create({
-      userId,
-      title: 'Cabin Booking Submitted',
-      message: `Your ${cabinType} booking from ${checkInDate} to ${checkOutDate} has been submitted for approval`,
-      type: 'cabin',
-    });
+    // Create notification - don't fail booking if notification fails
+    try {
+      await Notification.create({
+        userId,
+        title: 'Cabin Booking Submitted',
+        message: `Your ${cabinType} booking from ${checkInDate} to ${checkOutDate} has been submitted for approval`,
+        type: 'cabin',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Cabin booking notification failed:', notifError.message);
+    }
 
     console.log('[OK] Cabin booking created:', cabinBooking.id);
 

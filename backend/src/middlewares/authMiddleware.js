@@ -26,6 +26,7 @@ const authMiddleware = async (req, res, next) => {
 
     return next();
   } catch (error) {
+    console.error("[AUTH] Token verification failed:", error.message);
     return res.status(401).json({ message: "Unauthorized" });
   }
 };
