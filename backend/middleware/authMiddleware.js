@@ -13,7 +13,7 @@ export const authMiddleware = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1]
-    const secret = process.env.JWT_SECRET || 'sahayog-secret'
+    const secret = process.env.JWT_SECRET
     const decoded = jwt.verify(token, secret)
 
     const user = await User.findByPk(decoded.id)

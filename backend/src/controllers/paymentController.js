@@ -40,6 +40,12 @@ const validatePaymentAmount = asyncHandler(async (req, res) => {
 
 const processCabinPayment = asyncHandler(async (req, res) => {
   const { cabinBookingId, amount, paymentMethod } = req.body;
+  if (!cabinBookingId || !paymentMethod) {
+    return res.status(400).json({ message: "cabinBookingId and paymentMethod are required" });
+  }
+  if (typeof amount !== "number" || amount <= 0) {
+    return res.status(400).json({ message: "Invalid payment amount" });
+  }
   const transaction = await transactionService.createTransaction(req.user.id, {
     bookingType: "cabin",
     bookingId: cabinBookingId,
@@ -52,6 +58,12 @@ const processCabinPayment = asyncHandler(async (req, res) => {
 
 const processAmbulancePayment = asyncHandler(async (req, res) => {
   const { ambulanceRequestId, amount, paymentMethod, distance } = req.body;
+  if (!ambulanceRequestId || !paymentMethod) {
+    return res.status(400).json({ message: "ambulanceRequestId and paymentMethod are required" });
+  }
+  if (typeof amount !== "number" || amount <= 0) {
+    return res.status(400).json({ message: "Invalid payment amount" });
+  }
   const transaction = await transactionService.createTransaction(req.user.id, {
     bookingType: "ambulance",
     bookingId: ambulanceRequestId,
@@ -64,6 +76,12 @@ const processAmbulancePayment = asyncHandler(async (req, res) => {
 
 const processAppointmentPayment = asyncHandler(async (req, res) => {
   const { appointmentId, amount, paymentMethod, service } = req.body;
+  if (!appointmentId || !paymentMethod) {
+    return res.status(400).json({ message: "appointmentId and paymentMethod are required" });
+  }
+  if (typeof amount !== "number" || amount <= 0) {
+    return res.status(400).json({ message: "Invalid payment amount" });
+  }
   const transaction = await transactionService.createTransaction(req.user.id, {
     bookingType: "appointment",
     bookingId: appointmentId,

@@ -6,7 +6,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const signToken = (userId) => {
-  const secret = process.env.JWT_SECRET || 'sahayog-secret';
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET environment variable is required");
   const expiresIn = process.env.JWT_EXPIRE || '7d';
   return jwt.sign({ id: userId }, secret, { expiresIn });
 };
@@ -174,13 +175,10 @@ export const forgotPassword = async (req, res) => {
       expiresAt: Date.now() + 15 * 60 * 1000,
     };
 
-    console.log('[INFO] Password reset requested for:', email);
-    console.log('[DEBUG] Reset code:', resetCode);
-
+    // In production, send the reset code via email
     return res.json({
       success: true,
-      message: 'Password reset code sent (check console for code)',
-      code: resetCode, // For development only
+      message: 'If an account exists with this email, a reset code has been sent',
     });
   } catch (error) {
     console.error('[ERROR] Forgot password error:', error.message);

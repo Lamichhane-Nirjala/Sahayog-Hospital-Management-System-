@@ -20,7 +20,7 @@ export default {
     logging: false,
     timezone: '+05:30'
   },
-  jwtSecret: process.env.JWT_SECRET || 'your-secret-key-change-in-production',
+  jwtSecret: process.env.JWT_SECRET,
   jwtExpire: process.env.JWT_EXPIRE || '7d',
   apiUrl: process.env.API_URL || 'http://localhost:5000'
 }

@@ -30,7 +30,8 @@ const forgotPassword = asyncHandler(async (req, res) => {
   const code = String(Math.floor(100000 + Math.random() * 900000));
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
   await authService.setResetCode({ email, code, expiresAt });
-  return res.json({ message: "Reset code generated", code });
+  // In production, send code via email instead of returning it
+  return res.json({ message: "Reset code sent to your email" });
 });
 
 const verifyResetCode = asyncHandler(async (req, res) => {
