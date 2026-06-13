@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FaCreditCard, FaUniversity, FaMobileAlt, FaCheck } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import { paymentAPI } from '../utils/api';
+import { useCardPayment } from '../hooks/useCardPayment';
 import '../Style/CabinPayment.css';
 
 function CabinPayment() {
@@ -14,23 +15,16 @@ function CabinPayment() {
   const [processing, setProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [amount, setAmount] = useState(0);
-  const [cardDetails, setCardDetails] = useState({
-    cardNumber: '',
-    cardName: '',
-    expiryDate: '',
-    cvv: '',
-  });
+  const { cardDetails, handleCardChange, validateCardDetails } = useCardPayment();
 
   useEffect(() => {
     const init = async () => {
       try {
-        // Get cabin booking details from navigation state
         const storedBooking = localStorage.getItem('currentCabinBooking');
         if (storedBooking) {
           const booking = JSON.parse(storedBooking);
           setCabinDetails(booking);
           
-          // Calculate amount
           const res = await paymentAPI.validatePaymentAmount(
             'cabin',
             booking.cabinType,
@@ -41,7 +35,7 @@ function CabinPayment() {
           toast.error('No cabin booking found');
           navigate('/bookcabin');
         }
-      } catch (error) {
+      } catch {
         toast.error('Failed to load booking details');
         navigate('/bookcabin');
       } finally {
@@ -51,34 +45,6 @@ function CabinPayment() {
 
     init();
   }, [navigate]);
-
-  const handleCardChange = (e) => {
-    const { name, value } = e.target;
-    setCardDetails(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const validateCardDetails = () => {
-    if (!cardDetails.cardNumber || cardDetails.cardNumber.length < 13) {
-      toast.error('Invalid card number');
-      return false;
-    }
-    if (!cardDetails.cardName) {
-      toast.error('Card holder name is required');
-      return false;
-    }
-    if (!cardDetails.expiryDate || !/^\d{2}\/\d{2}$/.test(cardDetails.expiryDate)) {
-      toast.error('Invalid expiry date (MM/YY)');
-      return false;
-    }
-    if (!cardDetails.cvv || cardDetails.cvv.length < 3) {
-      toast.error('Invalid CVV');
-      return false;
-    }
-    return true;
-  };
 
   const handlePayment = async (e) => {
     e.preventDefault();

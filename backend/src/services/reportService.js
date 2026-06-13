@@ -1,4 +1,7 @@
 const { Report, Notification } = require("../models");
+const { findByPkOr404, findAllWithOrder } = require("../utils/serviceHelpers");
+
+const RESOURCE_NAME = "Report";
 
 const createReport = async (payload) => {
   const report = await Report.create(payload);
@@ -12,35 +15,23 @@ const createReport = async (payload) => {
 };
 
 const updateReport = async (id, updates) => {
-  const report = await Report.findByPk(id);
-  if (!report) {
-    const error = new Error("Report not found");
-    error.status = 404;
-    throw error;
-  }
-
+  const report = await findByPkOr404(Report, id, RESOURCE_NAME);
   await report.update(updates);
   return report;
 };
 
 const deleteReport = async (id) => {
-  const report = await Report.findByPk(id);
-  if (!report) {
-    const error = new Error("Report not found");
-    error.status = 404;
-    throw error;
-  }
-
+  const report = await findByPkOr404(Report, id, RESOURCE_NAME);
   await report.destroy();
   return { message: "Report deleted" };
 };
 
 const getReportsForUser = async (userId) => {
-  return Report.findAll({ where: { userId }, order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Report, { where: { userId }, include: [] });
 };
 
 const getAllReports = async () => {
-  return Report.findAll({ order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Report, { include: [] });
 };
 
 module.exports = {

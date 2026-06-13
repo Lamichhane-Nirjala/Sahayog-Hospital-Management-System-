@@ -1,4 +1,7 @@
-const { Transaction, Notification, User } = require("../models");
+const { Transaction, Notification } = require("../models");
+const { findByPkOr404, findAllForUser, findAllWithOrder, USER_INCLUDE } = require("../utils/serviceHelpers");
+
+const RESOURCE_NAME = "Transaction";
 
 const createTransaction = async (userId, payload) => {
   const transaction = await Transaction.create({
@@ -33,38 +36,22 @@ const formatTransaction = (transaction) => {
 };
 
 const getTransactionsForUser = async (userId) => {
-  const list = await Transaction.findAll({
-    where: { userId },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  const list = await findAllForUser(Transaction, userId);
   return list.map(formatTransaction);
 };
 
 const getAllTransactions = async () => {
-  const list = await Transaction.findAll({
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  const list = await findAllWithOrder(Transaction);
   return list.map(formatTransaction);
 };
 
 const getPendingTransactions = async () => {
-  const list = await Transaction.findAll({
-    where: { status: "pending" },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  const list = await findAllWithOrder(Transaction, { where: { status: "pending" } });
   return list.map(formatTransaction);
 };
 
 const updateStatus = async (id, status) => {
-  const transaction = await Transaction.findByPk(id);
-  if (!transaction) {
-    const error = new Error("Transaction not found");
-    error.status = 404;
-    throw error;
-  }
+  const transaction = await findByPkOr404(Transaction, id, RESOURCE_NAME);
 
   transaction.status = status;
   await transaction.save();

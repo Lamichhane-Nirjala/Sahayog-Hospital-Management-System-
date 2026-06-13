@@ -1,4 +1,8 @@
-const { Booking, Notification, User } = require("../models");
+const { Booking, Notification } = require("../models");
+const { findByPkOr404, findAllForUser, findAllWithOrder } = require("../utils/serviceHelpers");
+const { throwForbidden } = require("../utils/errors");
+
+const RESOURCE_NAME = "Booking";
 
 const createBooking = async (userId, payload) => {
   const booking = await Booking.create({
@@ -29,32 +33,18 @@ const getBookingById = async (id) => {
 };
 
 const getBookingsForUser = async (userId) => {
-  return Booking.findAll({
-    where: { userId },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllForUser(Booking, userId);
 };
 
 const getAllBookings = async () => {
-  return Booking.findAll({
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllWithOrder(Booking);
 };
 
 const updateBooking = async (bookingId, userId, updates) => {
-  const booking = await Booking.findByPk(bookingId);
-  if (!booking) {
-    const error = new Error("Booking not found");
-    error.status = 404;
-    throw error;
-  }
+  const booking = await findByPkOr404(Booking, bookingId, RESOURCE_NAME);
 
   if (booking.userId !== userId) {
-    const error = new Error("Not authorized");
-    error.status = 403;
-    throw error;
+    throwForbidden();
   }
 
   await booking.update({
@@ -73,17 +63,10 @@ const updateBooking = async (bookingId, userId, updates) => {
 };
 
 const cancelBooking = async (bookingId, userId) => {
-  const booking = await Booking.findByPk(bookingId);
-  if (!booking) {
-    const error = new Error("Booking not found");
-    error.status = 404;
-    throw error;
-  }
+  const booking = await findByPkOr404(Booking, bookingId, RESOURCE_NAME);
 
   if (booking.userId !== userId) {
-    const error = new Error("Not authorized");
-    error.status = 403;
-    throw error;
+    throwForbidden();
   }
 
   booking.status = "cancelled";
@@ -93,12 +76,7 @@ const cancelBooking = async (bookingId, userId) => {
 };
 
 const confirmBooking = async (bookingId) => {
-  const booking = await Booking.findByPk(bookingId);
-  if (!booking) {
-    const error = new Error("Booking not found");
-    error.status = 404;
-    throw error;
-  }
+  const booking = await findByPkOr404(Booking, bookingId, RESOURCE_NAME);
 
   booking.status = "confirmed";
   await booking.save();
@@ -114,12 +92,7 @@ const confirmBooking = async (bookingId) => {
 };
 
 const updateBookingAdmin = async (bookingId, updates) => {
-  const booking = await Booking.findByPk(bookingId);
-  if (!booking) {
-    const error = new Error("Booking not found");
-    error.status = 404;
-    throw error;
-  }
+  const booking = await findByPkOr404(Booking, bookingId, RESOURCE_NAME);
 
   await booking.update({
     preferredDate: updates.preferredDate || booking.preferredDate,
@@ -138,13 +111,7 @@ const updateBookingAdmin = async (bookingId, updates) => {
 };
 
 const deleteBooking = async (bookingId) => {
-  const booking = await Booking.findByPk(bookingId);
-  if (!booking) {
-    const error = new Error("Booking not found");
-    error.status = 404;
-    throw error;
-  }
-
+  const booking = await findByPkOr404(Booking, bookingId, RESOURCE_NAME);
   await booking.destroy();
   return { message: "Booking deleted" };
 };

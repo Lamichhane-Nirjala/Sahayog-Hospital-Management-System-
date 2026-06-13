@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { apiRequest, apiRequestSafe } from './apiHelpers'
 
 /* =========================
    Custom API Error
@@ -98,184 +99,50 @@ export const setAuthToken = (token) => {
 }
 
 export const authAPI = {
-  login: async (email, password) => {
-    try {
-      const res = await api.post('/auth/login', { email, password })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Login failed',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  login: (email, password) =>
+    apiRequest(() => api.post('/auth/login', { email, password }), 'Login failed'),
 
-  signup: async (payload) => {
-    try {
-      const res = await api.post('/auth/signup', payload)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Signup failed',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  signup: (payload) =>
+    apiRequest(() => api.post('/auth/signup', payload), 'Signup failed'),
 
-  forgotPassword: async (email) => {
-    try {
-      const res = await api.post('/auth/forgot-password', { email })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Password reset failed',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  forgotPassword: (email) =>
+    apiRequest(() => api.post('/auth/forgot-password', { email }), 'Password reset failed'),
 
-  verifyResetCode: async (email, code) => {
-    try {
-      const res = await api.post('/auth/verify-reset-code', { email, code })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Code verification failed',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  verifyResetCode: (email, code) =>
+    apiRequest(() => api.post('/auth/verify-reset-code', { email, code }), 'Code verification failed'),
 
-  resetPassword: async (email, code, newPassword) => {
-    try {
-      const res = await api.post('/auth/reset-password', { email, code, newPassword })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Password reset failed',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  resetPassword: (email, code, newPassword) =>
+    apiRequest(() => api.post('/auth/reset-password', { email, code, newPassword }), 'Password reset failed'),
 }
 
 /* =========================
    DASHBOARD / USER API
 ========================= */
 export const dashboardAPI = {
-  getDashboard: async () => {
-    try {
-      const res = await api.get('/dashboard/data')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load dashboard',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getDashboard: () =>
+    apiRequest(() => api.get('/dashboard/data'), 'Failed to load dashboard'),
 
-  /* 🏥 Appointments */
-  bookAppointment: async (payload) => {
-    try {
-      const res = await api.post('/appointments/book', payload)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to book appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  bookAppointment: (payload) =>
+    apiRequest(() => api.post('/appointments/book', payload), 'Failed to book appointment'),
 
-  getAppointments: async () => {
-    try {
-      const res = await api.get('/appointments/my-appointments')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load appointments',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getAppointments: () =>
+    apiRequest(() => api.get('/appointments/my-appointments'), 'Failed to load appointments'),
 
-  getAppointmentById: async (appointmentId) => {
-    try {
-      const res = await api.get(`/appointments/${appointmentId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getAppointmentById: (appointmentId) =>
+    apiRequest(() => api.get(`/appointments/${appointmentId}`), 'Failed to load appointment'),
 
-  updateAppointment: async (appointmentId, updates) => {
-    try {
-      const res = await api.put(`/appointments/${appointmentId}`, updates)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to update appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  updateAppointment: (appointmentId, updates) =>
+    apiRequest(() => api.put(`/appointments/${appointmentId}`, updates), 'Failed to update appointment'),
 
-  cancelAppointment: async (appointmentId) => {
-    try {
-      const res = await api.delete(`/appointments/${appointmentId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to cancel appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  cancelAppointment: (appointmentId) =>
+    apiRequest(() => api.delete(`/appointments/${appointmentId}`), 'Failed to cancel appointment'),
 
-  /* 📄 Reports */
-  getReports: async () => {
-    try {
-      const res = await api.get('/dashboard/reports')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load reports',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getReports: () =>
+    apiRequest(() => api.get('/dashboard/reports'), 'Failed to load reports'),
 
-  /* 🔔 Reminders */
-  getReminders: async () => {
-    try {
-      const res = await api.get('/dashboard/reminders')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load reminders',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getReminders: () =>
+    apiRequest(() => api.get('/dashboard/reminders'), 'Failed to load reminders'),
 
-  /* 🚑 Ambulance */
   requestAmbulance: async (payload) => {
     try {
       const res = await api.post('/ambulance/request', payload)
@@ -302,258 +169,67 @@ export const dashboardAPI = {
     }
   },
 
-  /* 🛏️ Cabin */
-  bookCabin: async (cabinData) => {
-    try {
-      const res = await api.post('/dashboard/book-cabin', cabinData)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to book cabin',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  bookCabin: (cabinData) =>
+    apiRequest(() => api.post('/dashboard/book-cabin', cabinData), 'Failed to book cabin'),
 
-  getCabinBookings: async () => {
-    try {
-      const res = await api.get('/dashboard/cabin-bookings')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load cabin bookings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getCabinBookings: () =>
+    apiRequest(() => api.get('/dashboard/cabin-bookings'), 'Failed to load cabin bookings'),
 
-  checkCabinAvailability: async (cabinType, checkInDate, checkOutDate) => {
-    try {
-      const res = await api.post('/dashboard/check-cabin-availability', {
-        cabinType,
-        checkInDate,
-        checkOutDate,
-      })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to check availability',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  checkCabinAvailability: (cabinType, checkInDate, checkOutDate) =>
+    apiRequest(
+      () => api.post('/dashboard/check-cabin-availability', { cabinType, checkInDate, checkOutDate }),
+      'Failed to check availability'
+    ),
 
-  /* ⭐ Ratings */
-  submitRating: async (payload) => {
-    try {
-      const res = await api.post('/dashboard/submit-rating', payload)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to submit rating',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  submitRating: (payload) =>
+    apiRequest(() => api.post('/dashboard/submit-rating', payload), 'Failed to submit rating'),
 
-  getUserApprovedRatings: async () => {
-    try {
-      const res = await api.get('/dashboard/approved-ratings')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load approved ratings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getUserApprovedRatings: () =>
+    apiRequest(() => api.get('/dashboard/approved-ratings'), 'Failed to load approved ratings'),
 }
 
 /* =========================
    ADMIN API
 ========================= */
 export const adminAPI = {
-  /* � Appointments */
-  getAppointments: async () => {
-    try {
-      const res = await api.get('/admin/appointments')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load appointments',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getAppointments: () =>
+    apiRequest(() => api.get('/admin/appointments'), 'Failed to load appointments'),
 
-  confirmAppointment: async (appointmentId) => {
-    try {
-      const res = await api.put(`/admin/appointments/${appointmentId}/confirm`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to confirm appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  confirmAppointment: (appointmentId) =>
+    apiRequest(() => api.put(`/admin/appointments/${appointmentId}/confirm`), 'Failed to confirm appointment'),
 
-  updateAppointment: async (appointmentId, updates) => {
-    try {
-      const res = await api.put(`/admin/appointments/${appointmentId}`, updates)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to update appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  updateAppointment: (appointmentId, updates) =>
+    apiRequest(() => api.put(`/admin/appointments/${appointmentId}`, updates), 'Failed to update appointment'),
 
-  deleteAppointment: async (appointmentId) => {
-    try {
-      const res = await api.delete(`/admin/appointments/${appointmentId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete appointment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteAppointment: (appointmentId) =>
+    apiRequest(() => api.delete(`/admin/appointments/${appointmentId}`), 'Failed to delete appointment'),
 
-  /* 📄 Reports */
-  getReports: async () => {
-    try {
-      const res = await api.get('/admin/reports')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load reports',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getReports: () =>
+    apiRequest(() => api.get('/admin/reports'), 'Failed to load reports'),
 
-  createReport: async (payload) => {
-    try {
-      // Don't set Content-Type header for FormData - axios will handle it automatically with the boundary
-      // This ensures the Authorization header from the interceptor is preserved
-      const res = await api.post('/admin/reports', payload)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to create report',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  createReport: (payload) =>
+    apiRequest(() => api.post('/admin/reports', payload), 'Failed to create report'),
 
-  updateReport: async (reportId, updates) => {
-    try {
-      // Don't set Content-Type header for FormData - axios will handle it automatically with the boundary
-      // This ensures the Authorization header from the interceptor is preserved
-      const res = await api.put(`/admin/reports/${reportId}`, updates)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to update report',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  updateReport: (reportId, updates) =>
+    apiRequest(() => api.put(`/admin/reports/${reportId}`, updates), 'Failed to update report'),
 
-  deleteReport: async (reportId) => {
-    try {
-      const res = await api.delete(`/admin/reports/${reportId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete report',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteReport: (reportId) =>
+    apiRequest(() => api.delete(`/admin/reports/${reportId}`), 'Failed to delete report'),
 
-  /* 👥 Users */
-  getUsers: async () => {
-    try {
-      const res = await api.get('/admin/users')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load users',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getUsers: () =>
+    apiRequest(() => api.get('/admin/users'), 'Failed to load users'),
 
-  updateUser: async (userId, updates) => {
-    try {
-      const res = await api.put(`/admin/users/${userId}`, updates)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to update user',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  updateUser: (userId, updates) =>
+    apiRequest(() => api.put(`/admin/users/${userId}`, updates), 'Failed to update user'),
 
-  deleteUser: async (userId) => {
-    try {
-      const res = await api.delete(`/admin/users/${userId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete user',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteUser: (userId) =>
+    apiRequest(() => api.delete(`/admin/users/${userId}`), 'Failed to delete user'),
 
-  /* 🚑 Ambulance - Admin/Dashboard */
-  getAmbulanceRequests: async () => {
-    try {
-      const res = await api.get('/ambulance')
-      return res.data
-    } catch (err) {
-      const status = err.response?.status || 0
-      if (status === 401) return { success: false, data: [], message: 'Please login' }
-      if (status === 403) return { success: false, data: [], message: 'Admin access required' }
-      console.log('Failed to load ambulance requests:', err.response?.data?.message || err.message)
-      return { success: false, data: [] }
-    }
-  },
+  getAmbulanceRequests: () =>
+    apiRequestSafe(() => api.get('/ambulance')),
 
-  getPendingAmbulanceRequests: async () => {
-    try {
-      const res = await api.get('/ambulance/pending')
-      return res.data
-    } catch (err) {
-      const status = err.response?.status || 0
-      if (status === 401) return { success: false, data: [], message: 'Please login' }
-      if (status === 403) return { success: false, data: [], message: 'Admin access required' }
-      console.log('Failed to load pending ambulance requests:', err.response?.data?.message || err.message)
-      return { success: false, data: [] }
-    }
-  },
+  getPendingAmbulanceRequests: () =>
+    apiRequestSafe(() => api.get('/ambulance/pending')),
 
   approveAmbulanceRequest: async (id) => {
     try {
@@ -597,380 +273,110 @@ export const adminAPI = {
     }
   },
 
-  /* 🛏️ Cabin Bookings */
-  getCabinBookings: async () => {
-    try {
-      const res = await api.get('/admin/cabin-bookings')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load cabin bookings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getCabinBookings: () =>
+    apiRequest(() => api.get('/admin/cabin-bookings'), 'Failed to load cabin bookings'),
 
-  getPendingCabinBookings: async () => {
-    try {
-      const res = await api.get('/admin/cabin-bookings/pending')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load pending cabin bookings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getPendingCabinBookings: () =>
+    apiRequest(() => api.get('/admin/cabin-bookings/pending'), 'Failed to load pending cabin bookings'),
 
-  approveCabinBooking: async (bookingId) => {
-    try {
-      const res = await api.put(`/admin/cabin-bookings/${bookingId}/approve`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to approve cabin booking',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  approveCabinBooking: (bookingId) =>
+    apiRequest(() => api.put(`/admin/cabin-bookings/${bookingId}/approve`), 'Failed to approve cabin booking'),
 
-  rejectCabinBooking: async (bookingId) => {
-    try {
-      const res = await api.put(`/admin/cabin-bookings/${bookingId}/reject`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to reject cabin booking',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  rejectCabinBooking: (bookingId) =>
+    apiRequest(() => api.put(`/admin/cabin-bookings/${bookingId}/reject`), 'Failed to reject cabin booking'),
 
-  /* ⭐ Ratings */
-  getApprovedRatings: async () => {
-    try {
-      const res = await api.get('/admin/ratings/approved')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load approved ratings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getApprovedRatings: () =>
+    apiRequest(() => api.get('/admin/ratings/approved'), 'Failed to load approved ratings'),
 
-  getPendingRatings: async () => {
-    try {
-      const res = await api.get('/admin/ratings/pending')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load pending ratings',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getPendingRatings: () =>
+    apiRequest(() => api.get('/admin/ratings/pending'), 'Failed to load pending ratings'),
 
-  approveRating: async (id) => {
-    try {
-      const res = await api.put(`/admin/ratings/${id}/approve`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to approve rating',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  approveRating: (id) =>
+    apiRequest(() => api.put(`/admin/ratings/${id}/approve`), 'Failed to approve rating'),
 
-  rejectRating: async (id) => {
-    try {
-      const res = await api.put(`/admin/ratings/${id}/reject`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to reject rating',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  rejectRating: (id) =>
+    apiRequest(() => api.put(`/admin/ratings/${id}/reject`), 'Failed to reject rating'),
 
-  /* 💰 Transactions */
-  getAllTransactions: async () => {
-    try {
-      const res = await api.get('/admin/transactions')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load transactions',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getAllTransactions: () =>
+    apiRequest(() => api.get('/admin/transactions'), 'Failed to load transactions'),
 
-  getPendingTransactions: async () => {
-    try {
-      const res = await api.get('/admin/transactions/pending')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load pending transactions',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getPendingTransactions: () =>
+    apiRequest(() => api.get('/admin/transactions/pending'), 'Failed to load pending transactions'),
 
-  approveTransaction: async (transactionId) => {
-    try {
-      const res = await api.put(`/admin/transactions/${transactionId}/approve`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to approve transaction',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  approveTransaction: (transactionId) =>
+    apiRequest(() => api.put(`/admin/transactions/${transactionId}/approve`), 'Failed to approve transaction'),
 
-  completeTransaction: async (transactionId) => {
-    try {
-      const res = await api.put(`/admin/transactions/${transactionId}/complete`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to complete transaction',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  completeTransaction: (transactionId) =>
+    apiRequest(() => api.put(`/admin/transactions/${transactionId}/complete`), 'Failed to complete transaction'),
 }
 
 /* =========================
    PAYMENT API
 ========================= */
 export const paymentAPI = {
-  validatePaymentAmount: async (type, checkInDate, checkOutDate, distance) => {
-    try {
-      const res = await api.post('/payment/validate', {
-        type,
-        checkInDate,
-        checkOutDate,
-        distance,
-      })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to validate amount',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  validatePaymentAmount: (type, checkInDate, checkOutDate, distance) =>
+    apiRequest(
+      () => api.post('/payment/validate', { type, checkInDate, checkOutDate, distance }),
+      'Failed to validate amount'
+    ),
 
-  processCabinPayment: async (cabinBookingId, amount, paymentMethod) => {
-    try {
-      const res = await api.post('/payment/cabin', {
-        cabinBookingId,
-        amount,
-        paymentMethod,
-      })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to process payment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  processCabinPayment: (cabinBookingId, amount, paymentMethod) =>
+    apiRequest(
+      () => api.post('/payment/cabin', { cabinBookingId, amount, paymentMethod }),
+      'Failed to process payment'
+    ),
 
-  processAmbulancePayment: async (ambulanceRequestId, amount, paymentMethod, distance) => {
-    try {
-      const res = await api.post('/payment/ambulance', {
-        ambulanceRequestId,
-        amount,
-        paymentMethod,
-        distance,
-      })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to process payment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  processAmbulancePayment: (ambulanceRequestId, amount, paymentMethod, distance) =>
+    apiRequest(
+      () => api.post('/payment/ambulance', { ambulanceRequestId, amount, paymentMethod, distance }),
+      'Failed to process payment'
+    ),
 
-  processAppointmentPayment: async (appointmentId, amount, paymentMethod, service) => {
-    try {
-      const res = await api.post('/payment/appointment', {
-        appointmentId,
-        amount,
-        paymentMethod,
-        service,
-      })
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to process payment',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  processAppointmentPayment: (appointmentId, amount, paymentMethod, service) =>
+    apiRequest(
+      () => api.post('/payment/appointment', { appointmentId, amount, paymentMethod, service }),
+      'Failed to process payment'
+    ),
 
-  getPaymentHistory: async () => {
-    try {
-      const res = await api.get('/payment/history')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load payment history',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getPaymentHistory: () =>
+    apiRequest(() => api.get('/payment/history'), 'Failed to load payment history'),
 }
 
 /* =========================
    NOTIFICATION API
 ========================= */
 export const notificationAPI = {
-  getNotifications: async () => {
-    try {
-      const res = await api.get('/notifications')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load notifications',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getNotifications: () =>
+    apiRequest(() => api.get('/notifications'), 'Failed to load notifications'),
 
-  getUnreadCount: async () => {
-    try {
-      const res = await api.get('/notifications/unread')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to get unread count',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getUnreadCount: () =>
+    apiRequest(() => api.get('/notifications/unread'), 'Failed to get unread count'),
 
-  markAsRead: async (notificationId) => {
-    try {
-      const res = await api.put(`/notifications/${notificationId}/read`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to mark as read',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  markAsRead: (notificationId) =>
+    apiRequest(() => api.put(`/notifications/${notificationId}/read`), 'Failed to mark as read'),
 
-  markAllAsRead: async () => {
-    try {
-      const res = await api.put('/notifications/read-all')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to mark all as read',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  markAllAsRead: () =>
+    apiRequest(() => api.put('/notifications/read-all'), 'Failed to mark all as read'),
 
-  deleteNotification: async (notificationId) => {
-    try {
-      const res = await api.delete(`/notifications/${notificationId}`)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete notification',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteNotification: (notificationId) =>
+    apiRequest(() => api.delete(`/notifications/${notificationId}`), 'Failed to delete notification'),
 
-  deleteAllNotifications: async () => {
-    try {
-      const res = await api.delete('/notifications')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete notifications',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteAllNotifications: () =>
+    apiRequest(() => api.delete('/notifications'), 'Failed to delete notifications'),
 }
 
 /* =========================
    USER API
 ========================= */
 export const userAPI = {
-  getUserProfile: async () => {
-    try {
-      const res = await api.get('/user/profile')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to load profile',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  getUserProfile: () =>
+    apiRequest(() => api.get('/user/profile'), 'Failed to load profile'),
 
-  updateUserProfile: async (profileData) => {
-    try {
-      const res = await api.put('/user/profile', profileData)
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to update profile',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  updateUserProfile: (profileData) =>
+    apiRequest(() => api.put('/user/profile', profileData), 'Failed to update profile'),
 
-  deleteUserProfile: async () => {
-    try {
-      const res = await api.delete('/user/profile')
-      return res.data
-    } catch (err) {
-      throw new ApiError(
-        err.response?.data?.message || 'Failed to delete profile',
-        err.response?.status || 0,
-        err.response?.data || null
-      )
-    }
-  },
+  deleteUserProfile: () =>
+    apiRequest(() => api.delete('/user/profile'), 'Failed to delete profile'),
 }
 
 export default api

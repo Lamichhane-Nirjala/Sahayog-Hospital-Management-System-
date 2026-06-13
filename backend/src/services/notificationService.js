@@ -1,7 +1,10 @@
 const { Notification } = require("../models");
+const { findByPkOr404, findAllWithOrder } = require("../utils/serviceHelpers");
+
+const RESOURCE_NAME = "Notification";
 
 const getNotificationsForUser = async (userId) => {
-  return Notification.findAll({ where: { userId }, order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Notification, { where: { userId }, include: [] });
 };
 
 const getUnreadCount = async (userId) => {
@@ -10,8 +13,8 @@ const getUnreadCount = async (userId) => {
 };
 
 const markAsRead = async (id, userId) => {
-  const notif = await Notification.findByPk(id);
-  if (!notif || (notif.userId && notif.userId !== userId)) {
+  const notif = await findByPkOr404(Notification, id, RESOURCE_NAME);
+  if (notif.userId && notif.userId !== userId) {
     const error = new Error("Notification not found");
     error.status = 404;
     throw error;
@@ -28,8 +31,8 @@ const markAllAsRead = async (userId) => {
 };
 
 const deleteNotification = async (id, userId) => {
-  const notif = await Notification.findByPk(id);
-  if (!notif || (notif.userId && notif.userId !== userId)) {
+  const notif = await findByPkOr404(Notification, id, RESOURCE_NAME);
+  if (notif.userId && notif.userId !== userId) {
     const error = new Error("Notification not found");
     error.status = 404;
     throw error;
@@ -45,11 +48,11 @@ const deleteAllNotifications = async (userId) => {
 };
 
 const getAllNotifications = async () => {
-  return Notification.findAll({ order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Notification, { include: [] });
 };
 
 const getRemindersForUser = async (userId) => {
-  return Notification.findAll({ where: { userId, type: "reminder" }, order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Notification, { where: { userId, type: "reminder" }, include: [] });
 };
 
 module.exports = {

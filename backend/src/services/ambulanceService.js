@@ -1,18 +1,8 @@
-const { Ambulance, Notification, User } = require("../models");
+const { Ambulance, Notification } = require("../models");
+const { calculateAmbulancePrice } = require("../utils/pricing");
+const { findByPkOr404, findAllForUser, findAllWithOrder, updateStatusById, USER_INCLUDE } = require("../utils/serviceHelpers");
 
-// Ambulance pricing constants
-const AMBULANCE_PRICES = {
-  basic: 50,
-  advanced: 100,
-  emergency: 150
-};
-
-const calculateAmbulancePrice = (ambulanceType, distance) => {
-  const pricePerKm = AMBULANCE_PRICES[ambulanceType] || 50;
-  const dist = distance || 10; // Default 10km if not provided
-  const totalAmount = pricePerKm * dist;
-  return { pricePerKm, distance: dist, totalAmount };
-};
+const RESOURCE_NAME = "Ambulance request";
 
 const requestAmbulance = async (userId, payload) => {
   const pricing = calculateAmbulancePrice(
@@ -44,59 +34,27 @@ const requestAmbulance = async (userId, payload) => {
 };
 
 const getAmbulanceById = async (id) => {
-  const ambulance = await Ambulance.findByPk(id, {
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }]
-  });
-  if (!ambulance) {
-    const error = new Error("Ambulance request not found");
-    error.status = 404;
-    throw error;
-  }
-  return ambulance;
+  return findByPkOr404(Ambulance, id, RESOURCE_NAME, { include: [USER_INCLUDE] });
 };
 
 const getRequestsForUser = async (userId) => {
-  return Ambulance.findAll({
-    where: { userId },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllForUser(Ambulance, userId);
 };
 
 const getAllRequests = async () => {
-  return Ambulance.findAll({
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllWithOrder(Ambulance);
 };
 
 const getPendingRequests = async () => {
-  return Ambulance.findAll({
-    where: { status: "pending" },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllWithOrder(Ambulance, { where: { status: "pending" } });
 };
 
 const updateStatus = async (id, status) => {
-  const request = await Ambulance.findByPk(id);
-  if (!request) {
-    const error = new Error("Ambulance request not found");
-    error.status = 404;
-    throw error;
-  }
-
-  request.status = status;
-  await request.save();
-
-  await Notification.create({
-    userId: request.userId,
+  return updateStatusById(Ambulance, id, status, RESOURCE_NAME, {
     title: "Ambulance update",
     message: `Your ambulance request status is now ${status}.`,
     type: "booking"
   });
-
-  return request;
 };
 
 module.exports = {

@@ -1,38 +1,18 @@
 const asyncHandler = require("../utils/asyncHandler");
 const transactionService = require("../services/transactionService");
-
-const CABIN_PRICES = {
-  "General Ward": 500,
-  "Semi-Private": 1000,
-  "Private": 2000,
-  "ICU": 5000,
-  "Deluxe": 3000
-};
-
-const AMBULANCE_PRICES = {
-  basic: 50,
-  advanced: 100,
-  emergency: 150
-};
+const { CABIN_PRICES, AMBULANCE_PRICES, calculateCabinPrice, calculateAmbulancePrice } = require("../utils/pricing");
 
 const validatePaymentAmount = asyncHandler(async (req, res) => {
   const { type, distance, cabinType, checkInDate, checkOutDate, ambulanceType } = req.body;
   
   if (type === "ambulance") {
-    const pricePerKm = AMBULANCE_PRICES[ambulanceType || "basic"] || 50;
-    const km = parseInt(distance || 10, 10);
-    const totalAmount = km * pricePerKm;
-    return res.json({ amount: totalAmount, pricePerKm, distance: km });
+    const result = calculateAmbulancePrice(ambulanceType || "basic", parseInt(distance || 10, 10));
+    return res.json({ amount: result.totalAmount, pricePerKm: result.pricePerKm, distance: result.distance });
   }
   
   if (type === "cabin") {
-    const pricePerDay = CABIN_PRICES[cabinType] || 1000;
-    const checkIn = new Date(checkInDate);
-    const checkOut = new Date(checkOutDate);
-    const timeDiff = checkOut.getTime() - checkIn.getTime();
-    const numberOfDays = Math.ceil(timeDiff / (1000 * 3600 * 24)) || 1;
-    const totalAmount = pricePerDay * numberOfDays;
-    return res.json({ amount: totalAmount, pricePerDay, numberOfDays });
+    const result = calculateCabinPrice(cabinType, checkInDate, checkOutDate);
+    return res.json({ amount: result.totalAmount, pricePerDay: result.pricePerDay, numberOfDays: result.numberOfDays });
   }
   
   return res.json({ amount: 0 });
