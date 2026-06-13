@@ -1,4 +1,7 @@
 const { Rating } = require("../models");
+const { findByPkOr404, findAllWithOrder } = require("../utils/serviceHelpers");
+
+const RESOURCE_NAME = "Rating";
 
 const submitRating = async (userId, payload) => {
   const rating = await Rating.create({
@@ -12,34 +15,22 @@ const submitRating = async (userId, payload) => {
 };
 
 const getApprovedRatings = async () => {
-  return Rating.findAll({ where: { status: "approved" }, order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Rating, { where: { status: "approved" }, include: [] });
 };
 
 const getPendingRatings = async () => {
-  return Rating.findAll({ where: { status: "pending" }, order: [["createdAt", "DESC"]] });
+  return findAllWithOrder(Rating, { where: { status: "pending" }, include: [] });
 };
 
 const approveRating = async (id) => {
-  const rating = await Rating.findByPk(id);
-  if (!rating) {
-    const error = new Error("Rating not found");
-    error.status = 404;
-    throw error;
-  }
-
+  const rating = await findByPkOr404(Rating, id, RESOURCE_NAME);
   rating.status = "approved";
   await rating.save();
   return rating;
 };
 
 const rejectRating = async (id) => {
-  const rating = await Rating.findByPk(id);
-  if (!rating) {
-    const error = new Error("Rating not found");
-    error.status = 404;
-    throw error;
-  }
-
+  const rating = await findByPkOr404(Rating, id, RESOURCE_NAME);
   rating.status = "rejected";
   await rating.save();
   return rating;

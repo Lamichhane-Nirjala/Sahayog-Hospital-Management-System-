@@ -1,25 +1,9 @@
 const { Op } = require("sequelize");
-const { Cabin, Notification, User } = require("../models");
+const { Cabin, Notification } = require("../models");
+const { calculateCabinPrice } = require("../utils/pricing");
+const { findByPkOr404, findAllForUser, findAllWithOrder, updateStatusById, USER_INCLUDE } = require("../utils/serviceHelpers");
 
-// Cabin pricing per day
-const CABIN_PRICES = {
-  "General Ward": 500,
-  "Semi-Private": 1000,
-  "Private": 2000,
-  "ICU": 5000,
-  "Deluxe": 3000
-};
-
-const calculateCabinPrice = (cabinType, checkInDate, checkOutDate) => {
-  const pricePerDay = CABIN_PRICES[cabinType] || 1000;
-  const checkIn = new Date(checkInDate);
-  const checkOut = new Date(checkOutDate);
-  const timeDiff = checkOut.getTime() - checkIn.getTime();
-  const numberOfDays = Math.ceil(timeDiff / (1000 * 3600 * 24)) || 1;
-  const totalAmount = pricePerDay * numberOfDays;
-  
-  return { pricePerDay, numberOfDays, totalAmount };
-};
+const RESOURCE_NAME = "Cabin booking";
 
 const checkAvailability = async ({ cabinType, checkInDate, checkOutDate }) => {
   const overlap = await Cabin.findOne({
@@ -76,59 +60,27 @@ const bookCabin = async (userId, payload) => {
 };
 
 const getCabinById = async (id) => {
-  const cabin = await Cabin.findByPk(id, {
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }]
-  });
-  if (!cabin) {
-    const error = new Error("Cabin booking not found");
-    error.status = 404;
-    throw error;
-  }
-  return cabin;
+  return findByPkOr404(Cabin, id, RESOURCE_NAME, { include: [USER_INCLUDE] });
 };
 
 const getBookingsForUser = async (userId) => {
-  return Cabin.findAll({
-    where: { userId },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllForUser(Cabin, userId);
 };
 
 const getAllBookings = async () => {
-  return Cabin.findAll({
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllWithOrder(Cabin);
 };
 
 const getPendingBookings = async () => {
-  return Cabin.findAll({
-    where: { status: "pending" },
-    include: [{ model: User, as: 'user', attributes: ['id', 'name', 'email', 'phone'] }],
-    order: [["createdAt", "DESC"]]
-  });
+  return findAllWithOrder(Cabin, { where: { status: "pending" } });
 };
 
 const updateStatus = async (id, status) => {
-  const booking = await Cabin.findByPk(id);
-  if (!booking) {
-    const error = new Error("Cabin booking not found");
-    error.status = 404;
-    throw error;
-  }
-
-  booking.status = status;
-  await booking.save();
-
-  await Notification.create({
-    userId: booking.userId,
+  return updateStatusById(Cabin, id, status, RESOURCE_NAME, {
     title: "Cabin booking update",
     message: `Your cabin booking status is now ${status}.`,
     type: "booking"
   });
-
-  return booking;
 };
 
 module.exports = {

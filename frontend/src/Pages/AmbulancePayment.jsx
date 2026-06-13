@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FaAmbulance, FaCreditCard, FaUniversity, FaMobileAlt, FaCheck, FaLock } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import { paymentAPI } from '../utils/api';
+import { useCardPayment } from '../hooks/useCardPayment';
 import '../Style/AmbulancePayment.css';
 
 function AmbulancePayment() {
@@ -12,17 +13,11 @@ function AmbulancePayment() {
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [distance, setDistance] = useState(10);
   const [amount, setAmount] = useState(0);
-  const [cardDetails, setCardDetails] = useState({
-    cardNumber: '',
-    cardName: '',
-    expiryDate: '',
-    cvv: '',
-  });
+  const { cardDetails, handleCardChange, validateCardDetails } = useCardPayment();
 
   useEffect(() => {
     const init = async () => {
       try {
-        // Calculate amount based on distance
         const res = await paymentAPI.validatePaymentAmount(
           'ambulance',
           null,
@@ -30,7 +25,7 @@ function AmbulancePayment() {
           distance
         );
         setAmount(res.amount);
-      } catch (error) {
+      } catch {
         toast.error('Failed to calculate amount');
       } finally {
         setLoading(false);
@@ -39,34 +34,6 @@ function AmbulancePayment() {
 
     init();
   }, [distance]);
-
-  const handleCardChange = (e) => {
-    const { name, value } = e.target;
-    setCardDetails(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const validateCardDetails = () => {
-    if (!cardDetails.cardNumber || cardDetails.cardNumber.length < 13) {
-      toast.error('Invalid card number');
-      return false;
-    }
-    if (!cardDetails.cardName) {
-      toast.error('Card holder name is required');
-      return false;
-    }
-    if (!cardDetails.expiryDate || !/^\d{2}\/\d{2}$/.test(cardDetails.expiryDate)) {
-      toast.error('Invalid expiry date (MM/YY)');
-      return false;
-    }
-    if (!cardDetails.cvv || cardDetails.cvv.length < 3) {
-      toast.error('Invalid CVV');
-      return false;
-    }
-    return true;
-  };
 
   const handlePayment = async (e) => {
     e.preventDefault();

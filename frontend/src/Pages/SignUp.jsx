@@ -8,35 +8,22 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import sahayogLogo from '../Assets/logo.png'
 import { authAPI, ApiError } from '../utils/api'
 import { validators } from '../utils/validation'
+import { useFormHandler } from '../hooks/useFormHandler'
 
 function SignUp() {
   const navigate = useNavigate()
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  })
+  const {
+    formData,
+    errors,
+    setErrors,
+    loading,
+    setLoading,
+    handleChange,
+  } = useFormHandler({ name: '', email: '', password: '', confirmPassword: '' })
 
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [errors, setErrors] = useState({})
-  const [loading, setLoading] = useState(false)
-
-  const handleChange = (field) => (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: e.target.value,
-    }))
-
-    if (errors[field]) {
-      setErrors((prev) => ({
-        ...prev,
-        [field]: '',
-      }))
-    }
-  }
 
   const validateFields = () => {
     const newErrors = {}
@@ -69,18 +56,15 @@ function SignUp() {
     setErrors({})
 
     try {
-      // ✅ SEND ONLY WHAT BACKEND EXPECTS
       const data = await authAPI.signup({
         name: formData.name,
         email: formData.email,
         password: formData.password,
       })
 
-      // ✅ Save auth data
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
 
-      // ✅ Navigate
       navigate('/dashboard')
     } catch (error) {
       if (error instanceof ApiError) {
@@ -170,11 +154,16 @@ function SignUp() {
 
         <div className='login-btn'>
           <button type='submit' disabled={loading}>
-            {loading ? 'Signing up...' : 'Sign up'}
+            {loading ? 'Signing Up...' : 'Sign Up'}
           </button>
         </div>
 
         <div className='text'>
+          <p>OR</p>
+          <div className='google-signup'>
+            <img src={googleLogo} alt='Google' width='20' height='20' />
+            <span>Sign up with Google</span>
+          </div>
           <p>
             Already have an account?
             <span onClick={() => navigate('/login')}> Login</span>

@@ -6,31 +6,21 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import sahayogLogo from '../Assets/logo.png'
 import { authAPI, ApiError } from '../utils/api'
 import { validators } from '../utils/validation'
+import { useFormHandler } from '../hooks/useFormHandler'
 
 function Login() {
   const navigate = useNavigate()
 
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  })
-  const [showPassword, setShowPassword] = useState(false)
-  const [errors, setErrors] = useState({})
-  const [loading, setLoading] = useState(false)
+  const {
+    formData,
+    errors,
+    setErrors,
+    loading,
+    setLoading,
+    handleChange,
+  } = useFormHandler({ email: '', password: '' })
 
-  const handleChange = (field) => (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: e.target.value,
-    }))
-    // Clear error when user starts typing
-    if (errors[field]) {
-      setErrors((prev) => ({
-        ...prev,
-        [field]: '',
-      }))
-    }
-  }
+  const [showPassword, setShowPassword] = useState(false)
 
   const validateFields = () => {
     const newErrors = {}
@@ -48,7 +38,6 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault()
 
-    // Validate before submitting
     if (!validateFields()) {
       return
     }
@@ -59,15 +48,12 @@ function Login() {
     try {
       const data = await authAPI.login(formData.email, formData.password)
 
-      // Save token and user info
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
 
-      // Redirect to dashboard
       navigate('/dashboard')
     } catch (error) {
       if (error instanceof ApiError) {
-        // Handle specific error cases
         if (error.status === 401) {
           setErrors({ form: 'Invalid email or password' })
         } else if (error.status === 404) {
