@@ -5,7 +5,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const signToken = (userId) => {
-  const secret = process.env.JWT_SECRET || 'sahayog-secret';
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET environment variable is required");
   const expiresIn = process.env.JWT_EXPIRE || '7d';
   return jwt.sign({ id: userId }, secret, { expiresIn });
 };

@@ -1,5 +1,6 @@
 const asyncHandler = require("../utils/asyncHandler");
 const bookingService = require("../services/bookingService");
+const { sanitizeObject } = require("../utils/sanitize");
 
 const createBooking = asyncHandler(async (req, res) => {
   const required = [
@@ -17,7 +18,8 @@ const createBooking = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "Missing required fields" });
   }
 
-  const booking = await bookingService.createBooking(req.user.id, req.body);
+  const sanitized = sanitizeObject(req.body, [...required, "notes"]);
+  const booking = await bookingService.createBooking(req.user.id, sanitized);
   return res.status(201).json({ success: true, data: booking });
 });
 
