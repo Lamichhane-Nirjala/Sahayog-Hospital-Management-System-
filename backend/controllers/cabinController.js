@@ -40,14 +40,17 @@ export const bookCabin = async (req, res, next) => {
       status: 'pending_approval'
     })
 
-    // Create notification for user
-    await Notification.create({
-      userId,
-      type: 'cabin_booked',
-      title: 'Cabin Booking Request Submitted',
-      message: `Your ${cabinType} booking request for ${numberOfDays} days has been submitted. Waiting for admin approval.`,
-      relatedData: { bookingId: booking.id }
-    })
+    try {
+      await Notification.create({
+        userId,
+        type: 'cabin_booked',
+        title: 'Cabin Booking Request Submitted',
+        message: `Your ${cabinType} booking request for ${numberOfDays} days has been submitted. Waiting for admin approval.`,
+        relatedData: { bookingId: booking.id }
+      })
+    } catch (notifError) {
+      console.error('[WARNING] Cabin booking notification failed:', notifError.message)
+    }
 
     res.status(201).json({
       success: true,
@@ -157,13 +160,17 @@ export const updateCabinBookingStatus = async (req, res, next) => {
       cancelled: 'Cabin Booking Cancelled'
     }
 
-    await Notification.create({
-      userId: booking.userId,
-      type: 'cabin_booked',
-      title: notificationMap[status] || 'Cabin Booking Updated',
-      message: `Your cabin booking status has been updated to ${status}`,
-      relatedData: { bookingId: booking.id }
-    })
+    try {
+      await Notification.create({
+        userId: booking.userId,
+        type: 'cabin_booked',
+        title: notificationMap[status] || 'Cabin Booking Updated',
+        message: `Your cabin booking status has been updated to ${status}`,
+        relatedData: { bookingId: booking.id }
+      })
+    } catch (notifError) {
+      console.error('[WARNING] Cabin status notification failed:', notifError.message)
+    }
 
     res.json({
       success: true,

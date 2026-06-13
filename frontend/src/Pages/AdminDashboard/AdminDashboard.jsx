@@ -32,15 +32,20 @@ function AdminDashboard() {
   const loadAllData = async () => {
     try {
       setLoading(true)
+      const loadErrors = []
       const [apptRes, ambulanceRes, ratingsRes, transactionsRes, userRes, reportRes, cabinRes] = await Promise.all([
-        adminAPI.getAppointments().catch(err => { console.error('Appointments error:', err); return { data: [] } }),
-        adminAPI.getAmbulanceRequests().catch(err => { console.error('Ambulance error:', err); return { data: [] } }),
-        adminAPI.getPendingRatings().catch(err => { console.error('Ratings error:', err); return { data: [] } }),
-        adminAPI.getAllTransactions().catch(err => { console.error('Transactions error:', err); return { data: [] } }),
-        adminAPI.getUsers().catch(err => { console.error('Users error:', err); return { data: [] } }),
-        adminAPI.getReports().catch(err => { console.error('Reports error:', err); return { data: [] } }),
-        adminAPI.getCabinBookings().catch(err => { console.error('Cabin error:', err); return { data: [] } }),
+        adminAPI.getAppointments().catch(err => { console.error('Appointments error:', err); loadErrors.push('appointments'); return { data: [] } }),
+        adminAPI.getAmbulanceRequests().catch(err => { console.error('Ambulance error:', err); loadErrors.push('ambulance requests'); return { data: [] } }),
+        adminAPI.getPendingRatings().catch(err => { console.error('Ratings error:', err); loadErrors.push('ratings'); return { data: [] } }),
+        adminAPI.getAllTransactions().catch(err => { console.error('Transactions error:', err); loadErrors.push('transactions'); return { data: [] } }),
+        adminAPI.getUsers().catch(err => { console.error('Users error:', err); loadErrors.push('users'); return { data: [] } }),
+        adminAPI.getReports().catch(err => { console.error('Reports error:', err); loadErrors.push('reports'); return { data: [] } }),
+        adminAPI.getCabinBookings().catch(err => { console.error('Cabin error:', err); loadErrors.push('cabin bookings'); return { data: [] } }),
       ])
+
+      if (loadErrors.length > 0) {
+        toast.error(`Failed to load: ${loadErrors.join(', ')}`)
+      }
 
       console.log('Admin Data Loaded:', { apptRes, ambulanceRes, ratingsRes, transactionsRes, userRes, reportRes, cabinRes })
       setAppointments(apptRes.data || [])

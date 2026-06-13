@@ -48,12 +48,16 @@ export const processAppointmentPayment = async (req, res) => {
 
     await appointment.update({ status: 'confirmed', confirmedDate: new Date() });
 
-    await Notification.create({
-      userId,
-      title: 'Payment Successful',
-      message: `Your appointment payment of ₹${amount} has been processed successfully`,
-      type: 'payment',
-    });
+    try {
+      await Notification.create({
+        userId,
+        title: 'Payment Successful',
+        message: `Your appointment payment of ₹${amount} has been processed successfully`,
+        type: 'payment',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Payment notification failed:', notifError.message);
+    }
 
     console.log('[OK] Appointment payment processed:', transaction.id);
 
@@ -115,12 +119,16 @@ export const processCabinPayment = async (req, res) => {
 
     await cabinBooking.update({ status: 'approved', approvedAt: new Date() });
 
-    await Notification.create({
-      userId,
-      title: 'Payment Successful',
-      message: `Your cabin booking payment of ₹${amount} has been processed successfully`,
-      type: 'payment',
-    });
+    try {
+      await Notification.create({
+        userId,
+        title: 'Payment Successful',
+        message: `Your cabin booking payment of ₹${amount} has been processed successfully`,
+        type: 'payment',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Payment notification failed:', notifError.message);
+    }
 
     console.log('[OK] Cabin payment processed:', transaction.id);
 
@@ -182,12 +190,16 @@ export const processAmbulancePayment = async (req, res) => {
 
     await ambulanceRequest.update({ status: 'accepted', acceptedAt: new Date() });
 
-    await Notification.create({
-      userId,
-      title: 'Payment Successful',
-      message: `Your ambulance service payment of ₹${amount} has been processed successfully`,
-      type: 'payment',
-    });
+    try {
+      await Notification.create({
+        userId,
+        title: 'Payment Successful',
+        message: `Your ambulance service payment of ₹${amount} has been processed successfully`,
+        type: 'payment',
+      });
+    } catch (notifError) {
+      console.error('[WARNING] Payment notification failed:', notifError.message);
+    }
 
     console.log('[OK] Ambulance payment processed:', transaction.id);
 
